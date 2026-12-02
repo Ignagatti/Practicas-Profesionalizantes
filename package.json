@@ -10,7 +10,7 @@
     "build:vite": "vite build src/frontend",
     "build:exe": "powershell -Command \"Remove-Item -Recurse -Force dist-electron -ErrorAction SilentlyContinue\" && npm run build:vite && electron-builder --win",
     "build:mac": "npm run build:vite && electron-builder --mac",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.cjs"
   },
   "build": {
     "appId": "com.tuempresa.acuaber",

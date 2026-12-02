@@ -22,8 +22,7 @@ import {
   formatMoney,
   formatDate
 } from "../utils/currencyUtils";
-
-const API_URL = "http://localhost:4000/api";
+import { API_URL } from "../config/apiConfig.js";
 
 const ESTADOS_PAGO = ["pendiente", "parcial", "pagado"];
 const ESTADOS_FACTURACION = ["no_se_factura", "sin_factura", "se_factura"];

@@ -1,0 +1,49 @@
+name: QA Clientes y Pedidos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/**"
+      - "src/backend/controllers/clientesController.js"
+      - "src/backend/controllers/pedidosController.js"
+      - "src/backend/utils/currencyUtils.js"
+      - "src/frontend/main.jsx"
+      - "src/frontend/config/apiConfig.js"
+      - "src/frontend/components/entidades/EntidadesPanel.jsx"
+      - "src/frontend/pages/PedidosCliente.jsx"
+      - ".github/workflows/qa-clientes-pedidos.yml"
+  pull_request:
+    paths:
+      - "tests/**"
+      - "src/backend/controllers/clientesController.js"
+      - "src/backend/controllers/pedidosController.js"
+      - "src/backend/utils/currencyUtils.js"
+      - "src/frontend/main.jsx"
+      - "src/frontend/config/apiConfig.js"
+      - "src/frontend/components/entidades/EntidadesPanel.jsx"
+      - "src/frontend/pages/PedidosCliente.jsx"
+      - ".github/workflows/qa-clientes-pedidos.yml"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Comprobar sintaxis de los controladores
+        run: |
+          node --check src/backend/controllers/clientesController.js
+          node --check src/backend/controllers/pedidosController.js
+          node --check tests/clientes-pedidos.test.cjs
+          node --check tests/contratos-frontend-backend.test.cjs
+
+      - name: Ejecutar pruebas sin datos reales ni conexión a PostgreSQL
+        run: node --test tests/*.test.cjs

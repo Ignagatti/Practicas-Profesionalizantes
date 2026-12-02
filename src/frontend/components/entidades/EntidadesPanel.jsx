@@ -26,8 +26,7 @@ import {
 } from "lucide-react";
 import { useToast } from "../ui/ToastContext.jsx";
 import { useConfirm } from "../ui/ConfirmContext.jsx";
-
-const API_URL = "http://localhost:4000/api";
+import { API_URL } from "../../config/apiConfig.js";
 
 const FORM_VACIO = {
   id: 0,

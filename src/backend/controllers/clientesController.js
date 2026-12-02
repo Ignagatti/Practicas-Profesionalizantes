@@ -13,7 +13,9 @@ const validarCliente = (cliente) => {
 
     const { Nombre, Apellido, Telefono, CUIT_CUIL, Email } = cliente;
 
-    if (!Nombre || !Apellido || !Telefono || !CUIT_CUIL || !Email) {
+    if ([Nombre, Apellido, Telefono, CUIT_CUIL, Email].some(
+        valor => !valor || (typeof valor === 'string' && !valor.trim())
+    )) {
         return 'Todos los campos obligatorios deben estar completos';
     }
 
